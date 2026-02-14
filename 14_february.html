@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #main-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            max-width: 450px;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2rem; margin-bottom: 25px; }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 150px;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; z-index: 1000; position: relative; }
+        #noBtn { background-color: #8d99ae; color: white; position: relative; }
+
+        #celebration {
+            display: none;
+            text-align: center;
+            width: 95%;
+            max-width: 1000px;
+            padding: 20px;
+        }
+
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photos img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            border-bottom: 40px solid white;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .photos img:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #final-text {
+            margin-top: 40px;
+            font-size: 1.8rem;
+            color: #ff4d6d;
+            font-style: italic;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-card">
+        <h1>Ты будешь моей Валентинкой? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="startCelebration()">ДА!</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">Нет</button>
+        </div>
+    </div>
+
+    <div id="celebration">
+        <h1 style="font-size: 3.5rem; color: #ff4d6d; margin-bottom: 0;">УРААА! ❤️</h1>
+        <p style="font-size: 1.5rem; color: #ff4d6d;">Самый счастливый день с самой лучшей девочкой!</p>
+        
+        <div class="photos" id="gallery">
+            <img src="https://i.ibb.co/VpgW9dtj/image.jpg" style="transform: rotate(-3deg);">
+            <img src="https://i.ibb.co/v46XPr7d/image.jpg" style="transform: rotate(2deg);">
+            <img src="https://i.ibb.co/8DHR6mGh/image.jpg" style="transform: rotate(-2deg);">
+            <img src="https://i.ibb.co/LDNCZhZK/image.jpg" style="transform: rotate(4deg);">
+            <img src="https://i.ibb.co/7JJn10HK/image.jpg" style="transform: rotate(-4deg);">
+            <img src="https://i.ibb.co/5x8XVjdZ/image.jpg" style="transform: rotate(3deg);">
+            <img src="https://i.ibb.co/pj78ftN8/image.jpg" style="transform: rotate(-1deg);">
+            <img src="https://i.ibb.co/FGkmcMc/image.jpg" style="transform: rotate(5deg);">
+        </div>
+
+        <div id="final-text">Люблю тебя, бусинка! ✨</div>
+    </div>
+
+    <script>
+        let yesScale = 1;
+        const noPhrases = [
+            "Котик, ты чего?",
+            "Буся, промахнулась!",
+            "Куда ты жмешь, маленькая?",
+            "Бусик, нажимай на розовую!",
+            "Ой, вредина!",
+            "Даже не пытайся, котенок!",
+            "Ну же, моё солнышко...",
+            "Любимая, рука соскользнула?"
+        ];
+        let phraseIdx = 0;
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            yesScale += 0.3;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            noBtn.innerText = noPhrases[phraseIdx];
+            phraseIdx = (phraseIdx + 1) % noPhrases.length;
+        }
+
+        function startCelebration() {
+            document.getElementById('main-card').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            document.body.style.background = '#ffcad4';
+            
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.4;
+            music.play().catch(() => console.log("Музыка ждет взаимодействия"));
+
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
